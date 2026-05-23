@@ -1,0 +1,23 @@
+name: Daily File Update
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # Every 24 hours (midnight UTC)
+
+jobs:
+  update-file:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Update file
+        run: |
+          echo "Updated: $(date)" > path/to/your/file.txt
+      
+      - name: Commit changes
+        run: |
+          git config --global user.email "action@github.com"
+          git config --global user.name "GitHub Action"
+          git add .
+          git commit -m "Auto-update: $(date)"
+          git push
